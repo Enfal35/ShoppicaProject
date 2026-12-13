@@ -1,0 +1,20 @@
+﻿@model IEnumerable<ProductDTO>
+
+@foreach (var item in Model)
+{
+	<div class="s_item grid_2">
+		<a class="s_thumb" href="/product/getproductdetails/@item.Id"><img src="/images/product/@item.Resim" title="@item.UrunAd" alt="@item.UrunAd" /></a>
+		<h3><a href="/product/getproductdetails/@item.Id">@item.UrunAd</a></h3>
+		<p class="s_model">@item.Marka.MarkaAd</p>
+
+		<p class="s_price s_promo_price">
+			<span class="s_old_price">@String.Format("{0:0.0}", item.Fiyat) <span class="s_currency s_before">₺</span></span>
+			@String.Format("{0:0.0}", item.IndFiyat) <span class="s_currency s_before">₺</span>
+		</p>
+
+		<a class="s_button_add_to_cart" href="/Cart/CartAdd/@item.Id"><span class="s_icon_16"><span class="s_icon"></span>Sepete Ekle!</span></a>
+
+	</div>
+}
+
+

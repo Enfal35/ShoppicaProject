@@ -1,0 +1,86 @@
+﻿ <!-- ********************** -->
+<!--     I N T R O          -->
+<!-- ********************** -->
+<div id="intro">
+	<div id="intro_wrap">
+		@await Component.InvokeAsync("SliderVC")
+	</div>
+</div>
+<script type="text/javascript" src="js/jquery/jquery.slides.js"></script>
+<script type="text/javascript" src="js/shoppica.products_slide.js"></script>
+<!-- end of intro -->
+<!-- ********************** -->
+<!--      C O N T E N T     -->
+<!-- ********************** -->
+<div id="content" class="container_12">
+
+	<div id="welcome" class="grid_12">
+		<h2>Shoppica'ya Hoşgeldiniz..</h2>
+		<p>
+			<a href="">Shoppica</a> mağazasına hoş geldiniz. Shoppica, şık bir premium OpenCart temasıdır (şu anda desteklenen sürümler 1.4.9.3/1.4.9.4'tür). Temiz ve modern tasarımı, temayı her türlü çevrimiçi mağaza için kullanmanıza olanak tanır: giyim, aksesuar, hediye, elektronik, mobilya, sağlık ve kozmetik mağazası vb..
+		</p>
+		<p> Başlıca özelliklerinden biri, her kategori için farklı slayt gösterisi türleri seçebilmenizdir, böylece mağazanızın her bölümünü kişiselleştirebilirsiniz. Shoppica, ürün listeleme boyutunu, sütun konumunu ve düzen türünü özelleştirmenize olanak tanır ve temayı ürününüze veya hizmetinize kolayca uyarlama gücü verir. Renk tema aracıyla sitenin öğelerini değiştirebilir ve mağazanızı benzersiz hale getirebilir ve kalabalığın arasından sıyrılabilirsiniz.</p>
+	</div>
+
+	<div class="clear"></div>
+
+	<div id="special_home" class="grid_12">
+		<h2 class="s_title_1"><span class="s_main_color">İndirimli</span> Ürünler</h2>
+		<div class="clear"></div>
+		<div class="s_listing s_grid_view clearfix">
+
+			@await Component.InvokeAsync("SpecialVC")
+
+
+			<div class="clear"></div>
+		</div>
+	</div>
+
+	<div id="banners_1">
+		<div class="grid_3">
+			<a href="http://themeforest.net/item/shoppica-premium-open-cart-theme/235470?ref=ThemeBurn" target="_blank">
+				<img src="images/dummy/banner_4.jpg" alt="" />
+			</a>
+		</div>
+		<div class="grid_3">
+			<a href="http://themeforest.net/item/shoppica-premium-open-cart-theme/235470?ref=ThemeBurn" target="_blank">
+				<img src="images/dummy/banner_1.jpg" alt="" />
+			</a>
+		</div>
+		<div class="grid_3">
+			<a href="http://themeforest.net/item/shoppica-premium-open-cart-theme/235470?ref=ThemeBurn" target="_blank">
+				<img src="images/dummy/banner_2.jpg" alt="" />
+			</a>
+		</div>
+		<div class="grid_3">
+			<a href="http://themeforest.net/item/shoppica-premium-open-cart-theme/235470?ref=ThemeBurn" target="_blank">
+				<img src="images/dummy/banner_3.jpg" alt="" />
+			</a>
+		</div>
+		<div class="clear"></div>
+	</div>
+
+	<div id="latest_home" class="grid_12">
+		<h2 class="s_title_1"><span class="s_main_color">Son Eklenen</span> Ürünler</h2>
+		<div class="clear"></div>
+		<div class="s_listing s_grid_view clearfix">
+
+			@await Component.InvokeAsync("LatestVC")
+
+			<div class="clear"></div>
+		</div>
+	</div>
+
+	<div id="latest_home" class="grid_12">
+		<h2 class="s_title_1"><span class="s_main_color">Tükenmek üzere olan</span> Ürünler</h2>
+		<div class="clear"></div>
+		<div class="s_listing s_grid_view clearfix">
+
+			@await Component.InvokeAsync("CriticStockVC")
+
+			<div class="clear"></div>
+		</div>
+	</div>
+
+</div>
+<!-- end of content -->

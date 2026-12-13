@@ -1,0 +1,89 @@
+﻿@model IEnumerable<CartDTO>
+
+
+<!-- ********************** -->
+<!--     I N T R O          -->
+<!-- ********************** -->
+<div id="intro">
+	<div id="intro_wrap">
+		<div class="container_12">
+			<div id="breadcrumbs" class="grid_12">
+				<a asp-action="Index" asp-controller="Home">Ana Sayfa</a>
+				&gt; <a href="#">Sepet</a>
+			</div>
+			<h1>Sepet İçeriği</h1>
+		</div>
+	</div>
+</div>
+<!-- end of intro -->
+<!-- ********************** -->
+<!--      C O N T E N T     -->
+<!-- ********************** -->
+<div id="content" class="container_12">
+
+	<div id="shopping_cart" class="grid_12">
+
+		<form id="cart" class="clearfix" action="checkout.html">
+			<table class="s_table_1" width="100%" cellpadding="0" cellspacing="0" border="0">
+				<tr>
+					<th width="65">Sil</th>
+					<th width="60">Resim</th>
+					<th width="320">Ürün Adı</th>
+					<th>Marka</th>
+					<th>Adet</th>
+					<th>Fiyat</th>
+					<th>Toplam</th>
+				</tr>
+				@{
+					decimal total = 0, noTax = 0, productTotal = 0;
+				}
+
+				@foreach (var item in Model.ToList())
+				{
+					<tr class="even">
+						@{
+							productTotal = (decimal)item.Adet * (decimal)item.Urun.IndFiyat;
+							total += productTotal;
+						}
+						<td valign="middle">
+							<a href="/Cart/CartDelete/@item.Id"> X </a>
+						</td>
+						<td valign="middle">
+							<a href="/product/GetProductDetails/@item.UrunNo">
+								<img src="/images/product/@item.Urun.Resim" width="60" height="60" alt="@item.Urun.UrunAd" />
+							</a>
+						</td>
+						<td valign="middle"><a href="/product/GetProductDetails/@item.UrunNo"><strong>@item.Urun.UrunAd</strong></a></td>
+						<td valign="middle">@item.Urun.Marka.MarkaAd</td>
+						<td valign="middle"><input type="text" size="3" value="@item.Adet" readonly /></td>
+						<td valign="middle">@String.Format("{0:0.00}", item.Urun.IndFiyat)<span class="s_currency s_after"> ₺</span></td>
+						<td valign="middle">@String.Format("{0:0.00}", productTotal)<span class="s_currency s_after"> ₺</span></td>
+
+					</tr>
+				}
+			</table>
+			@{
+				noTax = total / (decimal)1.18;
+				decimal tax = total - noTax;
+			}
+			<br />
+			<p class="s_total"><strong>Toplam:</strong> @String.Format("{0:0.00}", noTax)<span class="s_currency s_after"> ₺</span></p>
+			<p class="s_total"><strong>KDB %18:</strong> @String.Format("{0:0.00}", tax)<span class="s_currency s_after"> ₺</span></p>
+			<p class="s_total s_secondary_color last"><strong>Genel Toplam:</strong> @String.Format("{0:0.00}", total)<span class="s_currency s_after"> ₺</span></p>
+
+			<div class="clear"></div>
+			<br />
+
+			<a class="s_button_1 s_ddd_bgr left"><span class="s_text">Alışverişe Devam Et</span></a>
+			<a asp-action="Index" asp-controller="Checkout" class="s_button_1 s_main_color_bgr"><span class="s_text">Sipariş Ver!</span></a>
+			<a class="s_button_1 s_main_color_bgr"><span class="s_text">Güncelle</span></a>
+		</form>
+
+	</div>
+
+	<div class="clear"></div>
+	<br />
+	<br />
+
+</div>
+<!-- end of content -->

@@ -1,0 +1,20 @@
+﻿@model IEnumerable<CategoryDTO>
+
+@foreach (var item in Model)
+{
+	<li>
+		<a href="/product/getproducts/@item.Id">@item.KategoriAd</a>
+		<div class="s_submenu">
+			<h3>@item.KategoriAd Alt Kategori</h3>
+			<ul class="s_list_1 clearfix">
+				@foreach (var altItem in item.AltKategoriler)
+				{
+					<li><a href="/product/getproducts/@altItem.Id">@altItem.KategoriAd</a></li>
+				}
+			</ul>
+		</div>
+	</li>
+
+
+}
+

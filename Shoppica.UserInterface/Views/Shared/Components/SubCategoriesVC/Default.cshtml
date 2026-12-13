@@ -1,0 +1,13 @@
+﻿@model IEnumerable<CategoryDTO>
+
+@foreach (var item in Model)
+{
+	<div class="s_subcategory">
+		<a href="/product/getproducts/@item.Id">
+			<img src="/images/categories/components.png" title="@item.KategoriAd" alt="@item.KategoriAd" style="margin-bottom: 3px;" />
+		</a>
+		<a href="/product/getproducts/@item.Id">@item.KategoriAd</a>
+	</div>
+}
+
+

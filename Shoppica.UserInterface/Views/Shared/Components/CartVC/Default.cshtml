@@ -1,0 +1,29 @@
+﻿@model IEnumerable<CartDTO>
+@{
+	decimal total = 0, noTax = 0, productTotal = 0;
+}
+@foreach (var item in Model)
+{
+	<div class="s_cart_item">
+		<a id="hremove_87" class="s_button_remove" href="/product/getproductdetails/@item.UrunNo">&nbsp;</a>
+		<span class="block">@item.Adet x <a href="/product/getproductdetails/@item.UrunNo">@item.Urun.UrunAd</a></span>
+		@{
+			productTotal = (decimal)item.Adet * (decimal)item.Urun.IndFiyat;
+			total += productTotal;
+		}
+	</div>
+}
+@{
+	noTax = total / (decimal)1.18;
+	decimal tax = total - noTax;
+}
+
+<span class="clear s_mb_15 border_eee"></span>
+<div class="s_total clearfix"><strong class="cart_module_total left">Tutar:</strong><span class="cart_module_total">@String.Format("{0:0.00}", noTax)<span class="s_currency s_after"> ₺</span></span></div>
+<div class="s_total clearfix"><strong class="cart_module_total left">KDV %18:</strong><span class="cart_module_total">@String.Format("{0:0.00}", tax)<span class="s_currency s_after"> ₺</span></span></div>
+<div class="s_total clearfix"><strong class="cart_module_total left">Toplam:</strong><span class="cart_module_total">@String.Format("{0:0.00}", total)<span class="s_currency s_after"> ₺</span></span></div>
+<span class="clear s_mb_15"></span>
+<div class="align_center clearfix">
+	<a class="s_button_1 s_secondary_color_bgr s_ml_0" asp-action="Index" asp-controller="cart"><span class="s_text">Sepete Git!</span></a>
+	<a class="s_button_1 s_secondary_color_bgr" asp-action="Index" asp-controller="Checkout"><span class="s_text">Sipariş Ver!</span></a>
+</div>

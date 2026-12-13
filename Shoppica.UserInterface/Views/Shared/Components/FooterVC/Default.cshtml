@@ -1,0 +1,15 @@
+﻿@model IEnumerable<CategoryDTO>
+
+@foreach (var item in Model)
+{
+	<div class="grid_2">
+		<h2>@item.KategoriAd</h2>
+		<ul class="s_list_1">
+			@foreach (var altItem in item.AltKategoriler.ToList().Take(5))
+			{
+				<li><a href="/product/getproducts/@altItem.Id">@altItem.KategoriAd</a></li>
+			}
+		</ul>
+	</div>
+}
+

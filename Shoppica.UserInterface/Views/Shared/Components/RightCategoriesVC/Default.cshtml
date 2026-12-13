@@ -1,0 +1,20 @@
+﻿@model IEnumerable<CategoryDTO>
+
+@foreach (var item in Model)
+{
+	<li>
+		<a href="/product/getproducts/@item.Id"><b>@item.KategoriAd</b></a>
+
+		@if (item.Id == ViewBag.Id)
+		{
+			<ul>
+				@foreach (var altItem in item.AltKategoriler)
+				{
+					<li><a href="/product/getproducts/@altItem.Id">@altItem.KategoriAd</a></li>
+				}
+			</ul>
+		}
+	</li>
+}
+
+
